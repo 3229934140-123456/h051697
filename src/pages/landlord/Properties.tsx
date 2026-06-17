@@ -410,7 +410,7 @@ export default function Properties() {
                       variant="secondary"
                       size="sm"
                       className="!px-2 text-xs"
-                      onClick={() => navigate('/landlord/meter-readings')}
+                      onClick={() => navigate('/landlord/metering')}
                     >
                       <Gauge className="h-3.5 w-3.5" />
                       抄表录入

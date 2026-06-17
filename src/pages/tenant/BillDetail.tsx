@@ -21,7 +21,7 @@ import {
   formatDate,
   generateId,
 } from '@/utils/formatters';
-import { generateBillPDF, downloadBillAsHTML } from '@/utils/pdf';
+import { printBillPDF, downloadBillPDF } from '@/utils/pdf';
 import {
   ArrowLeft,
   Printer,
@@ -95,17 +95,13 @@ export default function TenantBillDetail() {
   const landlord = property ? getLandlordById(property.landlordId) : undefined;
 
   const handlePrint = () => {
-    window.print();
+    if (!property || !tenant) return;
+    printBillPDF(bill, property, tenant, landlord?.name || '房东');
   };
 
   const handleDownloadPDF = () => {
     if (!property || !tenant) return;
-    generateBillPDF(bill, property, tenant, landlord?.name || '房东');
-  };
-
-  const handleDownloadHTML = () => {
-    if (!property || !tenant) return;
-    downloadBillAsHTML(bill, property, tenant, landlord?.name || '房东');
+    downloadBillPDF(bill, property, tenant, landlord?.name || '房东');
   };
 
   const handlePay = async () => {
@@ -177,7 +173,7 @@ export default function TenantBillDetail() {
             <Printer className="h-4 w-4" />
             打印账单
           </Button>
-          <Button variant="secondary" size="sm" onClick={handleDownloadHTML}>
+          <Button variant="secondary" size="sm" onClick={handleDownloadPDF}>
             <Download className="h-4 w-4" />
             下载PDF
           </Button>
@@ -529,7 +525,7 @@ export default function TenantBillDetail() {
           <Printer className="h-4 w-4" />
           打印账单
         </Button>
-        <Button variant="primary" onClick={handleDownloadHTML}>
+        <Button variant="primary" onClick={handleDownloadPDF}>
           <Download className="h-4 w-4" />
           下载PDF
         </Button>

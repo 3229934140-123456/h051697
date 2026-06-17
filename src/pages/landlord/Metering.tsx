@@ -156,9 +156,9 @@ const Metering: React.FC = () => {
 
   const canProceedStep1 = propertyId && month && !currentMonthReadingExists;
   const canProceedStep2 =
-    parseFloat(waterReading || '0') > prevWaterReading &&
-    parseFloat(electricReading || '0') > prevElectricReading &&
-    parseFloat(gasReading || '0') > prevGasReading;
+    parseFloat(waterReading || '0') >= prevWaterReading &&
+    parseFloat(electricReading || '0') >= prevElectricReading &&
+    parseFloat(gasReading || '0') >= prevGasReading;
 
   const handleNext = () => {
     if (step === 1 && !canProceedStep1) return;
@@ -346,16 +346,20 @@ const Metering: React.FC = () => {
                       'mt-1.5 text-xs font-medium',
                       waterUsage < 0 && waterReading
                         ? 'text-rose-600'
-                        : waterAbnormal
+                        : waterAbnormal && waterUsage > 0
                         ? 'text-rose-600'
+                        : waterUsage === 0 && waterReading
+                        ? 'text-slate-400'
                         : 'text-emerald-600'
                     )}
                   >
                     {waterReading
                       ? waterUsage < 0
                         ? '⚠ 读数不能小于上月'
-                        : waterAbnormal
+                        : waterAbnormal && waterUsage > 0
                         ? `⚠ 用量异常：+${waterUsage.toFixed(2)}`
+                        : waterUsage === 0
+                        ? '用量 0（未使用）'
                         : `用量 +${waterUsage.toFixed(2)}`
                       : '请输入读数'}
                   </div>
@@ -384,16 +388,20 @@ const Metering: React.FC = () => {
                       'mt-1.5 text-xs font-medium',
                       electricUsage < 0 && electricReading
                         ? 'text-rose-600'
-                        : electricAbnormal
+                        : electricAbnormal && electricUsage > 0
                         ? 'text-rose-600'
+                        : electricUsage === 0 && electricReading
+                        ? 'text-slate-400'
                         : 'text-emerald-600'
                     )}
                   >
                     {electricReading
                       ? electricUsage < 0
                         ? '⚠ 读数不能小于上月'
-                        : electricAbnormal
+                        : electricAbnormal && electricUsage > 0
                         ? `⚠ 用量异常：+${electricUsage.toFixed(2)}`
+                        : electricUsage === 0
+                        ? '用量 0（未使用）'
                         : `用量 +${electricUsage.toFixed(2)}`
                       : '请输入读数'}
                   </div>
@@ -422,16 +430,20 @@ const Metering: React.FC = () => {
                       'mt-1.5 text-xs font-medium',
                       gasUsage < 0 && gasReading
                         ? 'text-rose-600'
-                        : gasAbnormal
+                        : gasAbnormal && gasUsage > 0
                         ? 'text-rose-600'
+                        : gasUsage === 0 && gasReading
+                        ? 'text-slate-400'
                         : 'text-emerald-600'
                     )}
                   >
                     {gasReading
                       ? gasUsage < 0
                         ? '⚠ 读数不能小于上月'
-                        : gasAbnormal
+                        : gasAbnormal && gasUsage > 0
                         ? `⚠ 用量异常：+${gasUsage.toFixed(2)}`
+                        : gasUsage === 0
+                        ? '用量 0（未使用）'
                         : `用量 +${gasUsage.toFixed(2)}`
                       : '请输入读数'}
                   </div>

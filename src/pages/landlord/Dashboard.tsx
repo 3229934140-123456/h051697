@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   Building2,
@@ -26,6 +26,7 @@ import {
 import { Card, CardContent } from '@/components/ui/Card';
 import { Badge } from '@/components/ui/Badge';
 import { BillStatusBadge, PropertyStatusBadge } from '@/components/features/StatusBadge';
+import BillDetailModal from '@/components/features/BillDetailModal';
 import {
   cn,
   formatCurrency,
@@ -53,6 +54,8 @@ export default function Dashboard() {
   const getContractByProperty = useBusinessStore((s) => s.getContractByProperty);
   const getBillsByProperty = useBusinessStore((s) => s.getBillsByProperty);
   const getPropertyById = useBusinessStore((s) => s.getPropertyById);
+
+  const [detailBillId, setDetailBillId] = useState<string | null>(null);
 
   const properties = useMemo(
     () => (landlordId ? getPropertiesByLandlord(landlordId) : []),
@@ -116,7 +119,7 @@ export default function Dashboard() {
   };
 
   const handleRowAction = (billId: string) => {
-    navigate(`/landlord/bills/${billId}`);
+    setDetailBillId(billId);
   };
 
   return (
@@ -188,7 +191,7 @@ export default function Dashboard() {
           variant="secondary"
           size="lg"
           className="h-auto !py-6 flex-col items-start justify-start gap-3 text-left"
-          onClick={() => handleQuickAction('/landlord/meter-readings')}
+          onClick={() => handleQuickAction('/landlord/metering')}
         >
           <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-teal-100 text-teal-600">
             <Gauge className="h-6 w-6" />
@@ -365,7 +368,7 @@ export default function Dashboard() {
             variant="ghost"
             size="sm"
             className="gap-1"
-            onClick={() => handleQuickAction('/landlord/contracts')}
+            onClick={() => handleQuickAction('/landlord/reminders')}
           >
             查看全部
             <ChevronRight className="h-4 w-4" />
@@ -465,7 +468,7 @@ export default function Dashboard() {
                       size="sm"
                       className="w-full mt-4"
                       onClick={() =>
-                        navigate(`/landlord/contracts/${contract.id}`)
+                        navigate('/landlord/reminders')
                       }
                     >
                       处理续约
@@ -477,6 +480,12 @@ export default function Dashboard() {
           )}
         </div>
       </Card>
+
+      <BillDetailModal
+        open={detailBillId !== null}
+        onClose={() => setDetailBillId(null)}
+        billId={detailBillId}
+      />
     </div>
   );
 }

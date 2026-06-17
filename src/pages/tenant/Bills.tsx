@@ -18,7 +18,7 @@ import {
   formatCurrency,
   formatDate,
 } from '@/utils/formatters';
-import { generateBillPDF } from '@/utils/pdf';
+import { downloadBillPDF } from '@/utils/pdf';
 import {
   CreditCard,
   CalendarDays,
@@ -88,7 +88,7 @@ export default function TenantBills() {
     const tenant = getTenantById(bill.tenantId);
     if (!property || !tenant) return;
     const landlord = getLandlordById(property.landlordId);
-    generateBillPDF(bill, property, tenant, landlord?.name || '房东');
+    downloadBillPDF(bill, property, tenant, landlord?.name || '房东');
   };
 
   const renderBillCard = (bill: Bill) => {
